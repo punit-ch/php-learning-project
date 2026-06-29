@@ -1,24 +1,19 @@
-<?php
-session_start();
+<h1>Welcome <?= htmlspecialchars($_SESSION["name"]); ?></h1>
 
-if (!isset($_SESSION["user_id"])) {
-    header("Location: auth/login.php");
-    exit();
-}
-?>
+<hr>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
+<a href="tasks/add.php">
+➕ Add Task
+</a>
 
-<h1>Welcome <?php echo htmlspecialchars($_SESSION["name"]); ?> 🎉</h1>
+<br><br>
 
-<p>You are successfully logged in.</p>
+<a href="tasks/view.php">
+📋 View Tasks
+</a>
 
-<a href="auth/logout.php">Logout</a>
+<br><br>
 
-</body>
-</html>
+<a href="auth/logout.php">
+Logout
+</a>
